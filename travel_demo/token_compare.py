@@ -197,14 +197,16 @@ def simulate() -> dict:
     text_call_msg = _tool_call_msg(text_calls)
 
     agents = {
-        "text": {"system": ui_tools.TEXT_BASELINE_PROMPT, "tools": tools_text(TEXT_TOOLS), "turns": [
+        "text": {"system": ui_tools.TEXT_BASELINE_PROMPT, "tools": tools_text(TEXT_TOOLS),
+                 "tool_names": [t["function"]["name"] for t in TEXT_TOOLS], "turns": [
             ([{"role": "user", "content": prompt, "_k": "user messages"}], text_call_msg),
             ([{"role": "tool", "content": x, "_k": "tool results"} for x in text_results],
              {"role": "assistant", "content": options_markdown(st, r, opts)}),
             ([{"role": "user", "content": typed_choices, "_k": "user messages"}],
              {"role": "assistant", "content": plan_markdown(st, st.itinerary, st.budget, ess)}),
         ]},
-        "ui": {"system": ui_tools.system_prompt(), "tools": tools_text(ui_tools.TOOLS), "turns": [
+        "ui": {"system": ui_tools.system_prompt(), "tools": tools_text(ui_tools.TOOLS),
+               "tool_names": [t["function"]["name"] for t in ui_tools.TOOLS], "turns": [
             ([{"role": "user", "content": prompt, "_k": "user messages"}], _tool_call_msg(ui_call1, ui_text1)),
             ([*({"role": "tool", "content": x, "_k": "tool results"} for x in ui_res1),
               {"role": "user", "content": action, "_k": "user messages"}], _tool_call_msg(ui_call2, ui_text2)),
@@ -232,7 +234,8 @@ def simulate() -> dict:
             history.append({**reply, "_k": "earlier replies & tool calls"})   # re-sent on the next call
         inp, out = sum(b.values()), sum(out_b.values())
         cost = inp * PRICE_IN / 1e6 + out * PRICE_OUT / 1e6
-        result[key] = {"system_prompt": sys_t, "tool_descriptions": tools_t, "calls": per_call, "breakdown": b,
+        result[key] = {"system_prompt": sys_t, "tool_descriptions": tools_t, "tool_names": a["tool_names"],
+                       "calls": per_call, "breakdown": b,
                        "output_breakdown": out_b, "input": inp, "output": out, "total": inp + out,
                        "cost_in_usd": round(inp * PRICE_IN / 1e6, 6), "cost_out_usd": round(out * PRICE_OUT / 1e6, 6),
                        "cost_usd": round(cost, 6), "cost_per_10k_usd": round(cost * 10_000, 2)}

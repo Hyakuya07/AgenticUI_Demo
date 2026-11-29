@@ -2,6 +2,12 @@
  "text": {
   "system_prompt": 810,
   "tool_descriptions": 251,
+  "tool_names": [
+   "search_flights",
+   "search_stays",
+   "search_places",
+   "get_essentials"
+  ],
   "calls": [
    {
     "input": 1095,
@@ -38,6 +44,12 @@
  "ui": {
   "system_prompt": 345,
   "tool_descriptions": 589,
+  "tool_names": [
+   "ui_trip_form",
+   "ui_trip_options",
+   "ui_trip_plan",
+   "ui_adjust"
+  ],
   "calls": [
    {
     "input": 968,

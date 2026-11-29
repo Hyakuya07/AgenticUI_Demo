@@ -463,7 +463,7 @@ function PromptBudget({ cfg }) {
   const row = (label, x, keys, src) => ({ label, total: keys.reduce((s, [k]) => s + x[src][k], 0), parts: keys.map(([k, cc]) => [x[src][k], cc]) });
   // one call's prompt, labelled with its two parts so it reconciles with the input bar (which repeats it on every call)
   const perCall = (label, x) => ({ label, total: x.system_prompt + x.tool_descriptions,
-    shown: `${(x.system_prompt + x.tool_descriptions).toLocaleString()} = ${x.system_prompt.toLocaleString()} system + ${x.tool_descriptions.toLocaleString()} tools`,
+    shown: `${(x.system_prompt + x.tool_descriptions).toLocaleString()} tokens = ${x.system_prompt.toLocaleString()} system prompt + ${x.tool_descriptions.toLocaleString()} for ${x.tool_names?.length ?? ""} tools`,
     parts: [[x.system_prompt, "#211747"], [x.tool_descriptions, BR.violet]] });
   const inRow = (label, x) => ({ ...row(label, x, IN, "breakdown"), shown: `${x.input.toLocaleString()} over ${x.calls.length} calls` });
   const costRow = (label, x) => ({ label, total: x.cost_usd, shown: `${usd(x.cost_usd)} / plan · $${x.cost_per_10k_usd.toLocaleString()} / 10k plans`,
@@ -482,7 +482,7 @@ function PromptBudget({ cfg }) {
     <${Typography} variant="body2" color="text.secondary" sx=${{ mb: 1.5 }}>
       Same trip, simulated call by call and counted with a ${c.method}. Text-only: ${T.calls.length} calls with data tools; it reads raw
       results and types the answer. Agentic UI: ${U.calls.length} calls with UI tools only; a pre-tool hook fetches data and renders it.</${Typography}>
-    ${bars("Prompt per model call", "System prompt + tool descriptions, sent with every call",
+    ${bars("Prompt per model call (tokens)", `System prompt + tool descriptions, sent with every call. Both agents have 4 tools — text: ${(T.tool_names || []).join(", ")}; Agentic UI: ${(U.tool_names || []).join(", ")}.`,
            [perCall("Text-only agent", T), perCall("Agentic UI", U)], null, IN.slice(0, 2))}
     ${bars(`Input tokens, whole plan · billed $${c.pricing.input_per_m.toFixed(2)}/M`,
            `The prompt above is re-sent on every call (text ${T.calls.length}× = ${T.breakdown["system prompt"].toLocaleString()} + ${T.breakdown["tool descriptions"].toLocaleString()}; Agentic UI ${U.calls.length}× = ${U.breakdown["system prompt"].toLocaleString()} + ${U.breakdown["tool descriptions"].toLocaleString()}), plus messages, tool results and earlier turns`,
