@@ -1,0 +1,10 @@
+openai>=1.40
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-dotenv>=1.0
+ag-ui-protocol>=0.1.8
+# only for travel_demo/token_compare.py (exact GPT-4o token counts; falls back to ~4 chars/token without it)
+tokenizers>=0.19
+# only for travel_demo/validate_a2ui.py
+jsonschema>=4.21
+referencing>=0.35

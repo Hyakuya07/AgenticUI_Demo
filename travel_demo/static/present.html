@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic UI · Slides</title>
+<link rel="stylesheet" href="/static/styles.css">
+<style>
+  :root { --indigo: #211747; --indigo2: #4D4676; --green: #2CC84D; --violet: #6840FF; --canvas: #F6F6F1; --lav: #EAE6FA;
+          --read: #0EA5E9; --und: #6840FF; --act: #2CC84D; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--indigo); }
+  body { font-family: Outfit, "Segoe UI", system-ui, sans-serif; color: var(--indigo); }
+  .deck { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .slide { height: 100vh; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; justify-content: center;
+           padding: 6vh 7vw; box-sizing: border-box; overflow: hidden; }
+  .dark { background: radial-gradient(1200px 600px at 80% -10%, #3a2a7a 0%, var(--indigo) 55%); color: #fff; }
+  .light { background: var(--canvas); }
+  .kicker { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: var(--green); }
+  h1 { font-size: clamp(36px, 5.2vw, 76px); line-height: 1.02; margin: 12px 0 14px; letter-spacing: -.03em; }
+  h2 { font-size: clamp(30px, 3.6vw, 54px); line-height: 1.06; margin: 10px 0 12px; letter-spacing: -.02em; }
+  p.lead { font-size: clamp(17px, 1.5vw, 23px); max-width: 900px; opacity: .85; margin: 0; }
+  .icon { font-family: "Material Icons Round"; font-feature-settings: "liga"; font-size: 28px; line-height: 1; }
+
+  /* reveal animation: elements with .rv animate in when their slide becomes active */
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--d, 0) * 160ms); }
+  .rv.left { transform: translateX(-40px); } .rv.pop { transform: scale(.85); }
+  .slide.in .rv { opacity: 1; transform: none; }
+
+  /* slide 1: evolution timeline */
+  .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 5vh; position: relative; }
+  .timeline:before { content: ""; position: absolute; z-index: 0; left: 4%; right: 4%; top: 37px; height: 3px; background: linear-gradient(90deg, rgba(255,255,255,.15), var(--green)); transform-origin: left; transform: scaleX(0); transition: transform 1.6s ease .3s; }
+  .slide.in .timeline:before { transform: scaleX(1); }
+  .timeline.three { grid-template-columns: repeat(3, 1fr); gap: 4vw; }
+  .timeline.three:before { left: 16%; right: 16%; }
+  .timeline.three .era span { display: block; max-width: 300px; margin: 0 auto; }
+  .era { text-align: center; position: relative; }
+  /* opaque circles that sit ON the line, not behind it */
+  .era .dot { position: relative; z-index: 2; width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
+              background: #2C2160; border: 2px solid rgba(255,255,255,.22); box-shadow: 0 0 0 8px #241A55; }
+  .era .dot .icon { font-size: 34px; line-height: 1; width: 34px; height: 34px; color: #cfc8f5; display: block; text-align: center; }
+  .era .yr { font-size: 13px; opacity: .6; letter-spacing: .1em; }
+  .era b { display: block; font-size: 20px; margin: 4px 0; }
+  .era span { font-size: 15px; opacity: .75; }
+  .era.now .dot { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 0 rgba(44,200,77,.6); animation: ring 2s infinite 2.2s; }
+  .era.now .dot .icon { color: var(--indigo); }
+  .era.now b { color: var(--green); }
+  @keyframes ring { 70% { box-shadow: 0 0 0 22px rgba(44,200,77,0); } 100% { box-shadow: 0 0 0 0 rgba(44,200,77,0); } }
+  .aka { margin-top: 5vh; font-size: 18px; opacity: .8; }
+  .aka b { color: var(--green); }
+
+  /* slide 2: bottleneck */
+  .bottleneck { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5vw; align-items: center; margin-top: 3vh; }
+  .loop { position: relative; width: min(38vw, 440px); aspect-ratio: 1; margin: auto; }
+  .loop svg { width: 100%; height: 100%; }
+  .loop .seg { fill: none; stroke: var(--c); stroke-width: 16; stroke-dasharray: 0 100; stroke-dashoffset: calc(var(--o) * -1);
+               transition: stroke-dasharray .7s ease; transition-delay: calc(.4s + var(--d) * .55s); }
+  .slide.in .loop .seg { stroke-dasharray: var(--p) calc(100 - var(--p)); }
+  .loop .lbl { position: absolute; font-weight: 700; text-align: center; font-size: 15px; }
+  .loop .lbl small { display: block; font-weight: 500; opacity: .7; }
+  .bars .row { margin: 0 0 16px; }
+  .bars .row .k { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 6px; }
+  .bars .track { height: 16px; border-radius: 8px; background: var(--lav); overflow: hidden; }
+  .bars .fill { height: 100%; width: 0; border-radius: 8px; transition: width 1.2s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(.6s + var(--d, 0) * 250ms); }
+  .slide.in .bars .fill { width: var(--w); }
+  .bars .note { font-size: 13px; color: var(--indigo2); }
+  .mantra { display: flex; gap: 2.4vw; margin-top: 5vh; font-size: clamp(26px, 3vw, 46px); font-weight: 800; letter-spacing: -.02em; flex-wrap: wrap; }
+  .mantra span { opacity: 0; transform: translateY(20px) scale(.95); transition: all .6s cubic-bezier(.2, .8, .2, 1.3); }
+  .slide.in .mantra span { opacity: 1; transform: none; }
+  .mantra span:nth-child(1) { color: var(--read); transition-delay: 1.9s; }
+  .mantra span:nth-child(2) { color: var(--und); transition-delay: 2.3s; }
+  .mantra span:nth-child(3) { color: var(--act); transition-delay: 2.7s; }
+
+  /* slide 3: less typing */
+  .evo { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; gap: 10px; align-items: stretch; margin-top: 3vh; }
+  .evo .arrow { display: grid; place-items: center; color: var(--violet); }
+  .panel { background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 12px 40px rgba(33,23,71,.12); display: flex; flex-direction: column; min-height: 46vh; }
+  .panel h3 { margin: 0 0 4px; font-size: 20px; } .panel .tag { font-size: 13px; color: var(--indigo2); margin-bottom: 12px; }
+  .bubble { border-radius: 14px; padding: 9px 12px; font-size: 14px; margin: 5px 0; max-width: 92%; }
+  .bubble.u { background: var(--indigo); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .bubble.b { background: #F3F1FA; border-bottom-left-radius: 4px; }
+  .bubble.b ol { margin: 4px 0 0; padding-left: 20px; }
+  .typing { margin-top: auto; border: 1.5px solid #E4E1EE; border-radius: 12px; padding: 9px 12px; font-size: 13.5px; min-height: 64px; color: var(--indigo2); }
+  .typing .txt { white-space: pre-wrap; } .caret { display: inline-block; width: 2px; height: 16px; background: var(--indigo); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .q { background: #F3F1FA; border-radius: 12px; padding: 10px 12px; margin: 6px 0; font-size: 14px; }
+  .q .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .q .chip { border: 1.5px solid #D6D1EA; border-radius: 999px; padding: 4px 11px; font-size: 13px; background: #fff; transition: all .3s; }
+  .slide.in .q .chip.pick { animation: pick .5s forwards; animation-delay: calc(2s + var(--d, 0) * 500ms); }
+  @keyframes pick { to { background: var(--indigo); color: #fff; border-color: var(--indigo); } }
+  .clarifier { border: 1.5px solid #E4E1EE; border-radius: 14px; padding: 12px; margin-top: 8px; background: #FBFAFE; overflow: hidden; }
+  .cq-head { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--indigo2); margin-bottom: 8px; }
+  .cq-dots { margin-left: auto; display: flex; gap: 4px; }
+  .cq-dots i { width: 18px; height: 4px; border-radius: 2px; background: #E4E1EE; transition: background .3s; }
+  .cq-dots i.on { background: var(--violet); }
+  .cq-body { min-height: 182px; }
+  .cq-q { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .cq-opt { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 14px; border: 1.5px solid #E4E1EE;
+            background: #fff; border-radius: 10px; padding: 7px 10px; margin: 5px 0; cursor: pointer; color: var(--indigo); transition: all .2s; }
+  .cq-opt kbd { font-family: inherit; font-size: 11px; border: 1px solid #D6D1EA; border-radius: 5px; padding: 0 5px; color: var(--indigo2); }
+  .cq-opt:hover { border-color: var(--violet); }
+  .cq-opt.picked { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  .cq-opt.picked kbd { color: #fff; border-color: rgba(255,255,255,.5); }
+  .cq-in { animation: cqin .35s ease-out; }
+  @keyframes cqin { from { opacity: 0; transform: translateX(24px); } }
+  .cq-done { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cq-done span { background: var(--lav); border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+  .meter { margin-top: auto; font-size: 13px; color: var(--indigo2); display: flex; justify-content: space-between; border-top: 1px dashed #E4E1EE; padding-top: 8px; }
+  .meter b { color: var(--indigo); }
+  .panel.mystery { background: linear-gradient(160deg, var(--indigo), #3a2a7a); color: #fff; align-items: center; justify-content: center; text-align: center; }
+  .qmark { font-size: 180px; font-weight: 800; line-height: 1; color: var(--green); text-shadow: 0 0 40px rgba(44,200,77,.5); animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(-4deg); } }
+  .btn { font: inherit; font-weight: 700; font-size: 17px; border: 0; border-radius: 999px; padding: 13px 24px; cursor: pointer; background: var(--green); color: var(--indigo);
+         display: inline-flex; gap: 8px; align-items: center; box-shadow: 0 8px 24px rgba(44,200,77,.35); transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+
+  /* slide 4: enter demo */
+  .demo-card { display: flex; gap: 5vw; align-items: center; }
+  .demo-card .points { list-style: none; padding: 0; margin: 22px 0 30px; font-size: 19px; }
+  .demo-card .points li { margin: 10px 0; display: flex; gap: 10px; align-items: center; }
+  .demo-card .points .icon { color: var(--green); font-size: 24px; }
+  .preview-mock { flex: 1; aspect-ratio: 16 / 10; border-radius: 18px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: hidden; position: relative; max-width: 640px; }
+  .preview-mock .bar { height: 34px; background: var(--indigo); display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .preview-mock .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.3); display: block; }
+  .preview-mock .tabs { display: flex; gap: 6px; padding: 12px; }
+  .preview-mock .tabs span { height: 22px; border-radius: 999px; background: var(--lav); flex: 1; opacity: 0; animation: tab .4s forwards; animation-delay: calc(.4s + var(--d) * 220ms); }
+  .preview-mock .tabs span:first-child { background: var(--indigo); }
+  @keyframes tab { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  .preview-mock .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 12px; }
+  .preview-mock .grid div { height: 92px; border-radius: 12px; border: 2px solid #E4E1EE; }
+  .preview-mock .grid div:nth-child(2) { border-color: var(--green); background: rgba(44,200,77,.07); }
+
+  /* fullscreen demo */
+  #demo { position: fixed; inset: 0; z-index: 20; background: var(--canvas); clip-path: circle(0 at var(--cx, 50%) var(--cy, 50%)); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1); }
+  #demo.open { clip-path: circle(150% at var(--cx, 50%) var(--cy, 50%)); }
+  #demo iframe { width: 100%; height: 100%; border: 0; }
+
+  /* chrome */
+  .dots { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 10; }
+  .dots button { width: 11px; height: 11px; border-radius: 50%; border: 0; background: rgba(160,150,200,.45); cursor: pointer; padding: 0; transition: all .3s; }
+  .dots button.on { background: var(--green); transform: scale(1.4); }
+  .hint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 13px; color: rgba(160,150,200,.9); z-index: 10; display: flex; gap: 6px; align-items: center; }
+  .hint kbd { border: 1px solid currentColor; border-radius: 5px; padding: 0 6px; font-family: inherit; }
+  .brand { position: fixed; top: 18px; left: 22px; z-index: 10; display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; color: var(--violet); }
+  .brand b { width: 26px; height: 26px; border-radius: 8px; background: var(--green); display: grid; place-items: center; }
+  .brand b .icon { font-size: 18px; color: var(--indigo); }
+</style>
+</head>
+<body>
+<div class="brand"><b><span class="icon">bolt</span></b> Agentic UI</div>
+<nav class="dots" id="dots"></nav>
+<div class="hint" id="hint"><kbd>↑</kbd><kbd>↓</kbd> or scroll</div>
+
+<main class="deck" id="deck">
+
+  <!-- 1. Evolution -->
+  <section class="slide dark">
+    <div class="kicker rv">The evolution to Agentic UI</div>
+    <h1 class="rv" style="--d:1">From chatting with AI<br>to <span style="color:var(--green)">interfaces the agent builds</span></h1>
+    <p class="lead rv" style="--d:2">Each step cut the typing between what people want and what the agent can act on.</p>
+    <div class="timeline three">
+      <div class="era rv" style="--d:3"><div class="dot"><span class="icon">chat</span></div><div class="yr">2022</div><b>Chat-based text interface</b>
+        <span>Ask in words; read paragraphs back; type every answer</span></div>
+      <div class="era rv" style="--d:5"><div class="dot"><span class="icon">psychology</span></div><div class="yr">2024</div><b>Reasoning + question clarifier</b>
+        <span>The model thinks, then asks clarifying questions with options to tap</span></div>
+      <div class="era now rv" style="--d:7"><div class="dot"><span class="icon">auto_awesome</span></div><div class="yr">NOW</div><b>Agentic UI</b>
+        <span>The agent composes the interface: forms, comparisons, plans you act on</span></div>
+    </div>
+    <div class="aka rv" style="--d:9">Also known as <b>Generative UI</b>: the agent decides <i>what to show</i>, not just <i>what to say</i>.</div>
+  </section>
+
+  <!-- 2. Human bottleneck -->
+  <section class="slide light">
+    <div class="kicker rv" style="color:var(--violet)">The human bottleneck · classic agent–human interaction</div>
+    <h2 class="rv" style="--d:1">The agent works for minutes.<br>Then it waits <i>twice as long</i> for <span style="color:#F43F5E">you</span>.</h2>
+    <div class="bottleneck">
+      <div class="loop rv pop" style="--d:2">
+        <svg viewBox="0 0 200 200" style="transform:rotate(-90deg)">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#EAE6FA" stroke-width="16"/>
+          <!-- one 18-minute task: agent 6 min, read 2, understand 4, respond 6 (exact thirds/ninths) -->
+          <circle class="seg" cx="100" cy="100" r="80" pathLength="100" style="--p:33.33;--o:0;--c:#211747;--d:0"/>
+          <circle class="seg" cx="100" cy="100" r="80" pathLength="100" style="--p:11.11;--o:33.33;--c:var(--read);--d:1"/>
+          <circle class="seg" cx="100" cy="100" r="80" pathLength="100" style="--p:22.22;--o:44.44;--c:var(--und);--d:2"/>
+          <circle class="seg" cx="100" cy="100" r="80" pathLength="100" style="--p:33.34;--o:66.66;--c:#F43F5E;--d:3"/>
+        </svg>
+        <div class="lbl" style="top:8%;right:-15%;color:var(--indigo);text-align:left">Agent 33%</div>
+        <div class="lbl" style="bottom:4%;left:-10%;color:#F43F5E">Human 67%</div>
+        <div class="lbl" style="top:40%;left:0;right:0;font-size:22px">One task<small>agent ⇄ human, until done</small></div>
+      </div>
+      <div class="bars">
+        <div class="row rv" style="--d:2"><div class="k"><span><b>Agent</b> reasons, calls tools, replies</span><b>33%</b></div><div class="track"><div class="fill" style="--w:33.33%;--d:0;background:var(--indigo)"></div></div></div>
+        <div class="row rv" style="--d:3"><div class="k"><span>Human <b>reads</b> the replies</span><b>11%</b></div><div class="track"><div class="fill" style="--w:11.11%;--d:1;background:var(--read)"></div></div></div>
+        <div class="row rv" style="--d:4"><div class="k"><span>Human <b>understands</b> what's being asked</span><b>22%</b></div><div class="track"><div class="fill" style="--w:22.22%;--d:2;background:var(--und)"></div></div></div>
+        <div class="row rv" style="--d:5"><div class="k"><span>Human <b>responds</b>: types precise prompts</span><b>33%</b></div><div class="track"><div class="fill" style="--w:33.33%;--d:3;background:#F43F5E"></div></div></div>
+        <div class="note rv" style="--d:6">Illustrative split of one task in a classic agent–human interaction. A faster model only shrinks the agent's third; two-thirds of the time is the human.</div>
+      </div>
+    </div>
+    <div class="mantra"><span>Read Fast.</span><span>Understand Fast.</span><span>Act Fast.</span></div>
+  </section>
+
+  <!-- 3. Less typing -->
+  <section class="slide light" style="background:linear-gradient(180deg,#F6F6F1,#EAE6FA)">
+    <div class="kicker rv" style="color:var(--violet)">Less typing, faster loops</div>
+    <h2 class="rv" style="--d:1">Each step asks the human to type less</h2>
+    <div class="evo">
+      <div class="panel rv" style="--d:2">
+        <h3>a) The chatbot asks</h3><div class="tag">Numbered questions; you type every answer</div>
+        <div class="bubble u">Plan a trip to Kyoto for me.</div>
+        <div class="bubble b">Happy to help! A few questions:<ol><li>Where are you flying from?</li><li>What dates?</li><li>How many travelers?</li><li>What's your budget?</li></ol></div>
+        <div class="typing"><span class="txt" id="typed"></span><span class="caret"></span></div>
+        <div class="meter"><span>Keystrokes</span><b>~180</b></div>
+      </div>
+      <div class="arrow rv" style="--d:3"><span class="icon" style="font-size:34px">arrow_forward</span></div>
+      <div class="panel rv" style="--d:4">
+        <h3>b) The agent clarifies, one question at a time</h3>
+        <div class="bubble u">Plan a trip to Kyoto for me.</div>
+        <div class="clarifier" id="clarifier">
+          <div class="cq-head"><span class="icon" style="font-size:18px;color:var(--violet)">help</span><b id="cq-count">Question 1 of 4</b>
+            <span class="cq-dots" id="cq-dots"></span></div>
+          <div class="cq-body" id="cq-body"></div>
+        </div>
+        <div class="meter"><span>Keystrokes</span><b>~0 · 4 taps, 4 waits</b></div>
+      </div>
+      <div class="arrow rv" style="--d:5"><span class="icon" style="font-size:34px">arrow_forward</span></div>
+      <div class="panel mystery rv pop" style="--d:6">
+        <div class="qmark">?</div>
+        <p style="font-size:18px;margin:6px 0 18px;opacity:.9">What if the agent built the<br>whole interface instead?</p>
+        <button class="btn" onclick="go(slides.length - 1)"><span class="icon">rocket_launch</span> Redirect to Demo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Enter demo -->
+  <section class="slide dark">
+    <div class="demo-card">
+      <div style="flex:1">
+        <div class="kicker rv">Live demo</div>
+        <h1 class="rv" style="--d:1">Travel Planning Agent</h1>
+        <p class="lead rv" style="--d:2">Bengaluru → Kyoto. One card that the agent fills page by page while you pick, compare and plan.</p>
+        <ul class="points">
+          <li class="rv left" style="--d:3"><span class="icon">visibility</span><b style="color:var(--read)">Read fast</b>&nbsp;· the trip at a glance, with the agent's reasoning</li>
+          <li class="rv left" style="--d:4"><span class="icon">compare</span><b style="color:#a58bff">Understand fast</b>&nbsp;· side-by-side flights, stays, a visual plan</li>
+          <li class="rv left" style="--d:5"><span class="icon">touch_app</span><b style="color:var(--green)">Act fast</b>&nbsp;· tap to pick; the estimate updates live</li>
+        </ul>
+        <button class="btn rv" style="--d:6;font-size:20px;padding:16px 30px" id="enter"><span class="icon">play_arrow</span> Enter demo</button>
+      </div>
+      <div class="preview-mock rv pop" style="--d:3">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="tabs"><span style="--d:0"></span><span style="--d:1"></span><span style="--d:2"></span><span style="--d:3"></span><span style="--d:4"></span><span style="--d:5"></span></div>
+        <div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="demo"></div>
+
+<script>
+  const deck = document.getElementById("deck");
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = document.getElementById("dots");
+  let cur = 0;
+  slides.forEach((_, i) => { const b = document.createElement("button"); b.onclick = () => go(i); b.title = `Slide ${i + 1}`; dots.append(b); });
+
+  function go(i) { cur = Math.max(0, Math.min(slides.length - 1, i)); slides[cur].scrollIntoView({ behavior: "smooth" }); }
+
+  // animate a slide in when it is mostly on screen; replay when you come back
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const i = slides.indexOf(e.target);
+    if (e.isIntersecting) {
+      e.target.classList.add("in"); cur = i;
+      [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
+      document.getElementById("hint").style.opacity = i === slides.length - 1 ? 0 : 1;
+      if (i === 2) { typeAnswer(); clarify(); }
+    } else e.target.classList.remove("in");
+  }), { threshold: 0.6 });
+  slides.forEach((s) => io.observe(s));
+
+  const demoOpen = () => document.getElementById("demo").classList.contains("open");
+  window.addEventListener("keydown", (e) => {
+    if (demoOpen()) { if (e.key === "Escape") closeDemo(); return; }
+    if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(slides.length - 1);
+    if (e.key === "Enter" && cur === slides.length - 1) openDemo();
+  });
+
+  // panel (a): the long answer a user has to type
+  let typing = 0;
+  function typeAnswer() {
+    const el = document.getElementById("typed"), text = "1. Bengaluru\n2. March 12 to 17\n3. Two adults, we're vegetarian\n4. Mid-range, maybe ₹2 lakh…";
+    const run = ++typing; el.textContent = "";
+    let k = 0;
+    const tick = () => { if (run !== typing) return; el.textContent = text.slice(0, ++k); if (k < text.length) setTimeout(tick, 38 + Math.random() * 50); };
+    setTimeout(tick, 900);
+  }
+
+  // panel (b): a Copilot-style clarifier, one question at a time; auto-plays, or click an option yourself
+  const QUESTIONS = [
+    { q: "Where are you flying from?", opts: ["Bengaluru", "Mumbai", "Delhi", "Somewhere else…"], pick: 0 },
+    { q: "When do you want to go?", opts: ["12–17 Mar", "3–8 Apr", "1–7 May", "Other dates…"], pick: 0 },
+    { q: "How many travelers?", opts: ["Just me", "2", "3–4", "5 or more"], pick: 1 },
+    { q: "What's your budget?", opts: ["Budget", "Mid-range", "Luxury"], pick: 1 },
+  ];
+  let cqRun = 0;
+  function clarify() {
+    const run = ++cqRun, answers = [];
+    const body = document.getElementById("cq-body"), count = document.getElementById("cq-count"), dots = document.getElementById("cq-dots");
+    dots.innerHTML = QUESTIONS.map(() => "<i></i>").join("");
+    const show = (n) => {
+      if (run !== cqRun) return;
+      [...dots.children].forEach((d, j) => d.classList.toggle("on", j <= n));
+      if (n === QUESTIONS.length) {
+        count.textContent = "All 4 answered";
+        body.innerHTML = `<div class="cq-in"><div class="cq-q">✓ Answers sent to the agent</div><div class="cq-done">${answers.map((a) => `<span>${a}</span>`).join("")}</div>
+          <p style="font-size:13px;color:var(--indigo2);margin:10px 0 0">Better: no typing. Still: four round trips, and the result comes back as a wall of text.</p></div>`;
+        return;
+      }
+      const Q = QUESTIONS[n];
+      count.textContent = `Question ${n + 1} of ${QUESTIONS.length}`;
+      body.innerHTML = `<div class="cq-in"><div class="cq-q">${Q.q}</div>${Q.opts.map((o, j) => `<button class="cq-opt" data-j="${j}"><kbd>${j + 1}</kbd>${o}</button>`).join("")}</div>`;
+      let chosen = false;
+      const choose = (j) => {
+        if (chosen || run !== cqRun) return;
+        chosen = true;
+        body.querySelector(`[data-j="${j}"]`).classList.add("picked");
+        answers.push(Q.opts[j]);
+        setTimeout(() => show(n + 1), 650);
+      };
+      body.querySelectorAll(".cq-opt").forEach((b) => b.addEventListener("click", () => { auto = false; choose(+b.dataset.j); }));
+      if (auto) setTimeout(() => auto && choose(Q.pick), 1500);
+    };
+    let auto = true;
+    setTimeout(() => show(0), 700);
+  }
+
+  // enter / leave the demo: the app opens inside the deck with a circular reveal
+  const demo = document.getElementById("demo");
+  function openDemo(ev) {
+    if (!demo.firstChild) { const f = document.createElement("iframe"); f.src = "/"; f.title = "Travel Planning Agent demo"; demo.append(f); }
+    const r = (ev?.currentTarget || document.getElementById("enter")).getBoundingClientRect();
+    demo.style.setProperty("--cx", `${r.left + r.width / 2}px`); demo.style.setProperty("--cy", `${r.top + r.height / 2}px`);
+    requestAnimationFrame(() => demo.classList.add("open"));
+    setTimeout(() => demo.firstChild?.focus(), 800);
+  }
+  function closeDemo() { demo.classList.remove("open"); deck.focus(); }
+  document.getElementById("enter").addEventListener("click", openDemo);
+  // the app's own "Back to slides" button asks us to close the demo
+  window.addEventListener("message", (e) => { if (e.origin === location.origin && e.data === "close-demo") closeDemo(); });
+  if (location.hash === "#demo") { go(slides.length - 1); setTimeout(openDemo, 600); }
+</script>
+</body>
+</html>

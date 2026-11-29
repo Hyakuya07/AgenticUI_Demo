@@ -1,0 +1,56 @@
+/* Outfit (Brillio's typeface) and Material Icons Rounded, served locally from /static/vendor */
+@font-face {
+  font-family: "Outfit";
+  src: url("/static/vendor/outfit-latin-wght-normal.woff2") format("woff2-variations"),
+       url("/static/vendor/outfit-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Material Icons Round";
+  src: url("/static/vendor/material-icons-rounded.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+.material-icons-round {
+  font-family: "Material Icons Round"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal;
+  text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr;
+  -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
+}
+html, body, #root { height: 100%; margin: 0; background: #F6F6F1; }
+body { overflow: hidden; }
+code, pre { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; }
+
+/* surface mount + in-place patch feedback */
+.a2-mount { animation: a2mount .45s ease-out; }
+@keyframes a2mount { from { opacity: 0; transform: translateY(8px); } }
+.flash { animation: a2flash 1.6s ease-out; border-radius: 10px; }
+@keyframes a2flash { 0%, 35% { background: rgba(44, 200, 77, .28); box-shadow: 0 0 0 3px rgba(44, 200, 77, .45); } }
+.invalid { animation: a2shake .4s; }
+@keyframes a2shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.hl { outline: 2px solid #DB2777 !important; outline-offset: 3px; border-radius: 8px; }
+.pulse { animation: a2pulse .5s; }
+@keyframes a2pulse { 30% { background: #EAE6FA; transform: scale(1.04); } }
+.hscroll::-webkit-scrollbar { height: 8px; }
+.hscroll::-webkit-scrollbar-thumb { background: #D6D1EA; border-radius: 8px; }
+
+/* trip card pages: fixed-height body so taps never move the page around */
+.page-body { max-height: calc(100vh - 310px); overflow-y: auto; overflow-x: hidden; padding: 2px 6px 8px 2px; }
+.page-in { animation: pagein .35s ease-out; }
+@keyframes pagein { from { opacity: 0; transform: translateX(14px); } }
+.tab-in { animation: tabin .45s cubic-bezier(.2, .9, .3, 1.3); }
+@keyframes tabin { from { opacity: 0; transform: scale(.6); } }
+.new-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2CC84D; margin-left: 6px; vertical-align: 2px; box-shadow: 0 0 0 3px rgba(44, 200, 77, .25); }
+.json-open { animation: jsonopen .2s ease-out; }
+@keyframes jsonopen { from { opacity: 0; transform: translateY(-4px); } }
+
+/* draggable divider between chat and trace */
+.resizer { width: 6px; flex-shrink: 0; cursor: col-resize; background: #E4E1EE; transition: background .15s; }
+.resizer:hover { background: #2CC84D; }
+
+/* calendar days (DateRangeInput) */
+.cal-day { border: 0; background: none; font: inherit; font-size: 13.5px; color: #211747; height: 38px; border-radius: 10px; cursor: pointer; }
+.cal-day:hover:not(:disabled) { background: #EAE6FA; }
+.cal-day:disabled { color: #C4C0D4; cursor: not-allowed; text-decoration: line-through; }
+.cal-day.range { background: #EAE6FA; border-radius: 0; }
+.cal-day.edge { background: #2CC84D; color: #211747; font-weight: 700; }

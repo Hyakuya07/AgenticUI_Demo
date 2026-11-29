@@ -1,0 +1,79 @@
+{
+ "text": {
+  "system_prompt": 810,
+  "tool_descriptions": 251,
+  "calls": [
+   {
+    "input": 1095,
+    "output": 126
+   },
+   {
+    "input": 3645,
+    "output": 1169
+   },
+   {
+    "input": 4917,
+    "output": 737
+   }
+  ],
+  "breakdown": {
+   "system prompt": 2430,
+   "tool descriptions": 753,
+   "user messages": 201,
+   "tool results": 4840,
+   "earlier replies & tool calls": 1433
+  },
+  "output_breakdown": {
+   "tool-call arguments": 126,
+   "text": 1906
+  },
+  "input": 9657,
+  "output": 2032,
+  "total": 11689,
+  "cost_in_usd": 0.024143,
+  "cost_out_usd": 0.02032,
+  "cost_usd": 0.044463,
+  "cost_per_10k_usd": 444.62
+ },
+ "ui": {
+  "system_prompt": 345,
+  "tool_descriptions": 589,
+  "calls": [
+   {
+    "input": 968,
+    "output": 74
+   },
+   {
+    "input": 1212,
+    "output": 58
+   }
+  ],
+  "breakdown": {
+   "system prompt": 690,
+   "tool descriptions": 1178,
+   "user messages": 181,
+   "tool results": 54,
+   "earlier replies & tool calls": 77
+  },
+  "output_breakdown": {
+   "tool-call arguments": 92,
+   "text": 40
+  },
+  "input": 2180,
+  "output": 132,
+  "total": 2312,
+  "cost_in_usd": 0.00545,
+  "cost_out_usd": 0.00132,
+  "cost_usd": 0.00677,
+  "cost_per_10k_usd": 67.7
+ },
+ "method": "GPT-4o tokenizer (o200k)",
+ "pricing": {
+  "input_per_m": 2.5,
+  "output_per_m": 10.0
+ },
+ "samples": {
+  "text_first_reply": "Here's a 5-night sightseeing plan for Kyoto from Bengaluru (BLR), Fri 12 Mar – Wed 17 Mar, for 2 travelers on a mid-range budget.\n\n## Flights (return, per person)\n\n| | Airline | Route | Stops | Duration | Arrives KIX | Price |\n|---|---|---|---|---|---|---|\n| 1 | Monsoon Airways **(recommended)** | via Singapore | 1 | 11h 15m | 15:40 (+1) | ₹48,500 |\n| 2 | Sakura Pacific | via Hong Kong | 1 | 10h 05m | 14:05 | ₹56,900 |\n| 3 | Spice Route Air | via Bangkok | 1 | 14h 10m | 23:50 | ₹39,800 |\n| 4 | Lotus Air | via Delhi + Tokyo | 2 | 19h 40m | 22:30 | ₹36,200 |\n\n**I recommend Monsoon Airways**: arrives mid-afternoon: easy first evening.\n\n## Where to stay\n\n1. **Split stay: Arashiyama → Higashiyama** **(recommended)**: 2 nights at Arashiyama Bamboo Lodge (Arashiyama); then 3 nights at Gion Machiya Stay (Higashiyama & Gion). Saves ≈ 1.7 h of travel vs one base. Total ₹71,100 for 1 room(s).\n2. **One base: Gion Machiya Stay**: 5 nights at Gion Machiya Stay (Higashiyama & Gion). Simplest: no mid-trip move. Total ₹72,500 for 1 room(s).\n3. **Budget saver: Kawaramachi Capsule & Lounge**: 5 nights at Kawaramachi Capsule & Lounge (Downtown (Kawaramachi)). Lowest cost; more train time. Total ₹16,000 for 1 room(s).\n\n## Worth seeing\n\n- **Fushimi Inari Taisha** (Fushimi): iconic, torii gates; about 2.5 h, best 07:00 before crowds; free.\n- **Philosopher's Path & Ginkaku-ji** (Higashiyama & Gion): w",
+  "ui_first_reply": "Planned around sightseeing. Pick a flight, a stay and the places you like, and watch the estimate update.ui_trip_options{\"origin\":\"Bengaluru (BLR)\",\"destination\":\"Kyoto\",\"start_date\":\"march 12\",\"travelers\":2,\"budget\":\"mid\",\"purpose\":\"tourism\",\"notes\":\"vegetarian\",\"nights\":5}"
+ }
+}
