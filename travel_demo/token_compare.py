@@ -1,6 +1,7 @@
 """Token usage of ONE full trip plan: Agentic UI vs a text-only agent doing the same job (the 'complete ask').
 
-Text-only agent (3 model calls): it has data tools and must read their results, then type the answer.
+Text-only agent (3 model calls): it has data tools; it reads their results once, right after the user's details
+are in (results are then pruned from later calls), and types the answer.
   call 1  user prompt                  -> 5 data tool calls (flights, stays, places x2, essentials)
   call 2  + the raw tool results       -> a long markdown reply with every option
   call 3  + the user's typed choices   -> a long markdown plan (itinerary, budget, essentials)
@@ -232,6 +233,9 @@ def simulate() -> dict:
             out_b["text"] += text_t
             per_call.append({"input": sys_t + tools_t + sum(count(msg_text(m)) + 4 for m in history), "output": args_t + text_t})
             history.append({**reply, "_k": "earlier replies & tool calls"})   # re-sent on the next call
+            # Optimised for BOTH agents: raw tool results are read once, by the call that needs them, then pruned
+            # from the history (the model's own reply already carries what it took from them).
+            history = [m for m in history if m.get("_k") != "tool results"]
         inp, out = sum(b.values()), sum(out_b.values())
         cost = inp * PRICE_IN / 1e6 + out * PRICE_OUT / 1e6
         result[key] = {"system_prompt": sys_t, "tool_descriptions": tools_t, "tool_names": a["tool_names"],

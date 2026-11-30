@@ -66,11 +66,11 @@ Each agent response is its own message with its own card, and each tap that goes
      |---|---|---|
      | Prompt per call (system + tools) | 1,061 | 934 |
      | Model calls | 3 | 2 |
-     | Input tokens | 9,657 (4,840 are raw tool results) | 2,180 (54 are tool results) |
+     | Input tokens | 7,237 (2,420 are raw tool results, read once) | 2,180 (54 are tool results) |
      | Output tokens | 2,032 | 132 |
-     | Cost per plan | $0.0445 | $0.0068 (−85%) |
+     | Cost per plan | $0.0384 | $0.0068 (−82%) |
 
-     - **Text-only agent:** a production prompt (style guide, formatting rules, full jailbreak and accuracy guardrails) with 4 data tools. It must read every raw result, type every option in markdown, and re-read its own reply on the next call.
+     - **Text-only agent:** a production prompt (style guide, formatting rules, full jailbreak and accuracy guardrails) with 4 data tools. It reads the raw data once, after the user's details are in (results are then pruned from later calls), types every option in markdown, and re-reads its own reply on the next call.
      - **Agentic UI:** only UI tools; the pre-tool hook fetches and renders the data, so the model reads one-line results and writes parameters.
      - The green return-on-investment box explains the difference.
    - **Text vs UI**: the same plan as a wall of text.

@@ -18,7 +18,7 @@
     "output": 1169
    },
    {
-    "input": 4917,
+    "input": 2497,
     "output": 737
    }
   ],
@@ -26,20 +26,20 @@
    "system prompt": 2430,
    "tool descriptions": 753,
    "user messages": 201,
-   "tool results": 4840,
+   "tool results": 2420,
    "earlier replies & tool calls": 1433
   },
   "output_breakdown": {
    "tool-call arguments": 126,
    "text": 1906
   },
-  "input": 9657,
+  "input": 7237,
   "output": 2032,
-  "total": 11689,
-  "cost_in_usd": 0.024143,
+  "total": 9269,
+  "cost_in_usd": 0.018093,
   "cost_out_usd": 0.02032,
-  "cost_usd": 0.044463,
-  "cost_per_10k_usd": 444.62
+  "cost_usd": 0.038413,
+  "cost_per_10k_usd": 384.12
  },
  "ui": {
   "system_prompt": 345,

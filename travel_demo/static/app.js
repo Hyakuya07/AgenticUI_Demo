@@ -470,7 +470,7 @@ function PromptBudget({ cfg }) {
     parts: [[x.cost_in_usd, "#0EA5E9"], [x.cost_out_usd, "#F43F5E"]] });
   const roi = [
     ["savings", `≈ ${pct(U.cost_usd, T.cost_usd)}% lower token cost per plan`, `${usd(U.cost_usd)} vs ${usd(T.cost_usd)} at $${c.pricing.input_per_m.toFixed(2)}/M input and $${c.pricing.output_per_m.toFixed(2)}/M output.`],
-    ["block", "Data never passes through the model", `A pre-tool hook fetches flights, stays and places and hands them straight to the UI. The text agent re-reads ${T.breakdown["tool results"].toLocaleString()} tokens of raw tool results; the Agentic UI reads a one-line summary.`],
+    ["block", "Data never passes through the model", `A pre-tool hook fetches flights, stays and places and hands them straight to the UI. Even optimised to read them only once, the text agent reads ${T.breakdown["tool results"].toLocaleString()} tokens of raw tool results; the Agentic UI reads one-line summaries.`],
     ["compress", `${pct(U.output, T.output)}% fewer output tokens`, "The model writes intent and parameters; the UI renders names, prices and details. The text agent types every option, then re-reads its own long reply on the next call."],
     ["route", "Predictable pipeline", "Every turn is one schema-checked UI tool call, so the same input gives the same UI, ready to validate and trace."],
     ["filter_alt", "Less junk in, junk out", "The UI won't send a request without the required details (a calendar for dates, chips for budget and purpose, client-side checks), so the agent never plans from vague or missing input."],
@@ -480,8 +480,9 @@ function PromptBudget({ cfg }) {
   return h`<${Box} sx=${{ p: 2, overflow: "auto", flex: 1 }}>
     <${Typography} variant="h6" fontWeight=${700}>Token usage: one full trip plan</${Typography}>
     <${Typography} variant="body2" color="text.secondary" sx=${{ mb: 1.5 }}>
-      Same trip, simulated call by call and counted with a ${c.method}. Text-only: ${T.calls.length} calls with data tools; it reads raw
-      results and types the answer. Agentic UI: ${U.calls.length} calls with UI tools only; a pre-tool hook fetches data and renders it.</${Typography}>
+      Same trip, simulated call by call and counted with a ${c.method}. Text-only: ${T.calls.length} calls with data tools; it fetches the data once
+      your details are in, reads it once (raw results are then pruned from later calls) and types the answer. Agentic UI: ${U.calls.length} calls with
+      UI tools only; a pre-tool hook fetches the data and renders it.</${Typography}>
     ${bars("Prompt per model call (tokens)", `System prompt + tool descriptions, sent with every call. Both agents have 4 tools — text: ${(T.tool_names || []).join(", ")}; Agentic UI: ${(U.tool_names || []).join(", ")}.`,
            [perCall("Text-only agent", T), perCall("Agentic UI", U)], null, IN.slice(0, 2))}
     ${bars(`Input tokens, whole plan · billed $${c.pricing.input_per_m.toFixed(2)}/M`,
